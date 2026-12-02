@@ -1,0 +1,16 @@
+---
+import "@fontsource/lalezar/arabic-400.css";
+---
+<style is:global>
+  .heroes { --hr: #8e1c1c; --hr-2: #b02a26; --hpaper: #fbf7ef; --hwash: #f0e4cd; --hink: #241e19; --hmut: #6f6457; }
+  .heroes .disp { font-family: "Lalezar", var(--font-display); font-weight: 400; line-height: 1.25; }
+  .heroes .flag { display: flex; flex-direction: column; } .heroes .flag i { height: 3px; } .heroes .flag i:nth-child(1){background:#ce1126} .heroes .flag i:nth-child(2){background:#fff} .heroes .flag i:nth-child(3){background:#111}
+  .heroes .wash { background:
+      radial-gradient(60% 55% at 82% 30%, rgba(214,180,128,.28), transparent 70%),
+      radial-gradient(45% 50% at 18% 75%, rgba(176,42,38,.08), transparent 70%),
+      var(--hpaper); }
+  .heroes .story p { font-family: var(--font-read); font-size: 1.28rem; line-height: 2.25; margin: 0 0 1.1em; color: var(--hink); }
+  .heroes .num { display:inline-grid; place-items:center; width:2.4rem; height:2.4rem; border-radius:999px; background:#1d1a17; color:#fff; font-family:"Lalezar",sans-serif; font-size:1.25rem; line-height:1; padding-top:.2rem; }
+  .heroes a[data-dl] { background: var(--hr) !important; color: #fff !important; } .heroes a[data-dl]:hover { background: var(--hr-2) !important; }
+  .dark .heroes { --hpaper:#1a1714; --hwash:#2a231c; --hink:#efe7da; --hmut:#b3a796; --hr:#e0645b; }
+</style>

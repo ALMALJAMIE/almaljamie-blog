@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+import HeroesStyle from "../../components/HeroesStyle.astro";
+import { series, heroes, ar } from "../../data/heroes";
+const slots = Array.from({ length: series.total }, (_, i) => heroes.find((h) => h.n === i + 1) ?? { n: i + 1 });
+const first = heroes[0];
+---
+<Base title={series.title} description={series.intro} image={first.cover}>
+  <HeroesStyle />
+  <div class="heroes">
+    <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section class="wash">
+      <div class="max-w-6xl mx-auto px-5 py-14 md:py-20 grid md:grid-cols-[1.15fr_.85fr] gap-12 items-center">
+        <div>
+          <p class="text-[var(--hmut)] mb-3">سلسلة قصص للأطفال</p>
+          <h1 class="disp text-[var(--hr)] text-6xl md:text-8xl">{series.title}</h1>
+          <p class="mt-6 text-[1.15rem] leading-[2] text-[var(--hink)] max-w-[34rem]">{series.intro}</p>
+          <p class="mt-3 text-[var(--hmut)]">تأليف: {series.authors}</p>
+          <div class="mt-9 max-w-[30rem]">
+            <div class="flex justify-between text-[0.95rem] text-[var(--hmut)] mb-2"><span>صدر منها {ar(heroes.length)} من {ar(series.total)}</span></div>
+            <div class="grid gap-[3px]" style={`grid-template-columns:repeat(${series.total},1fr)`} aria-hidden="true">
+              {slots.map((s) => <span class={`h-2.5 rounded-[2px] ${"slug" in s ? "bg-[var(--hr)]" : "bg-[var(--hwash)]"}`}></span>)}
+            </div>
+          </div>
+          <a href={`/heroes/${first.slug}/`} class="inline-flex mt-9 items-center gap-3 rounded-full bg-[var(--hr)] text-white px-7 py-3.5 text-[1.05rem] no-underline hover:bg-[var(--hr-2)]">اقرأ القصة الأولى: {first.title}</a>
+        </div>
+        <a href={`/heroes/${first.slug}/`} class="block justify-self-center w-[min(19rem,80%)] rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
+          <img src={first.cover} alt={`غلاف قصة ${first.title}`} class="w-full rounded-md shadow-[0_30px_50px_-20px_rgba(60,30,10,.55),0_0_0_1px_rgba(0,0,0,.06)]" />
+        </a>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5 py-16">
+      <h2 class="disp text-4xl text-[var(--hink)] mb-2">القصص الثلاثون</h2>
+      <p class="text-[var(--hmut)] mb-10">تُرتَّب القصص بالرقم كما تصدر. القصص التي لم تصدر بعد تظهر بأرقامها.</p>
+      <ol class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-10 list-none p-0">
+        {slots.map((s) => "slug" in s ? (
+          <li>
+            <a href={`/heroes/${s.slug}/`} class="group block no-underline">
+              <img src={s.cover} alt="" class="w-full aspect-[834/1146] object-cover rounded-md shadow-[0_14px_24px_-14px_rgba(60,30,10,.6)] group-hover:-translate-y-1 transition-transform" />
+              <div class="mt-3 flex items-center gap-2"><span class="num !w-7 !h-7 !text-base">{ar(s.n)}</span><span class="disp text-xl text-[var(--hr)]">{s.title}</span></div>
+              <p class="text-[0.92rem] text-[var(--hmut)] mt-0.5">{s.hero}</p>
+            </a>
+          </li>
+        ) : (
+          <li aria-label={`القصة ${s.n}، لم تصدر بعد`}>
+            <div class="relative w-full aspect-[834/1146] rounded-md bg-[var(--hwash)]/60 border border-[var(--hwash)] grid place-items-center overflow-hidden">
+              <div class="flag absolute top-0 inset-x-0 opacity-60" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="disp text-6xl text-[var(--hink)]/15">{ar(s.n)}</span>
+            </div>
+            <p class="mt-3 text-[0.92rem] text-[var(--hmut)]">قريبًا</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="border-t border-[var(--rule)]">
+      <div class="max-w-6xl mx-auto px-5 py-14 grid md:grid-cols-3 gap-10">
+        <div><h3 class="disp text-2xl text-[var(--hr)] mb-2">اقرأها مع طفلك</h3><p class="leading-[2]">النص مشكول وبخط كبير، والفصل الواحد يُقرأ في دقيقتين تقريبًا.</p></div>
+        <div><h3 class="disp text-2xl text-[var(--hr)] mb-2">حمّل الكتيّب</h3><p class="leading-[2]">كل قصة متاحة ملف PDF بلوحاتها، للقراءة على الجهاز أو للطباعة.</p></div>
+        <div><h3 class="disp text-2xl text-[var(--hr)] mb-2">اطبع بطاقة البطل</h3><p class="leading-[2]">صفحة يلوّن فيها الطفل صورة البطل ويجيب عن أسئلة القصة، تصلح للبيت وللفصل.</p></div>
+      </div>
+    </section>
+  </div>
+</Base>

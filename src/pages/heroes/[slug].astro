@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import HeroesStyle from "../../components/HeroesStyle.astro";
+import DownloadButton from "../../components/DownloadButton.astro";
+import { series, heroes, ar } from "../../data/heroes";
+export function getStaticPaths() { return heroes.map((h) => ({ params: { slug: h.slug }, props: { h } })); }
+const { h } = Astro.props;
+---
+<Base title={`${h.title}: قصة البطل ${h.hero}`} description={h.summary} image={h.cover} type="article">
+  <HeroesStyle />
+  <article class="heroes">
+    <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header class="wash">
+      <div class="w-full max-w-6xl mx-auto px-5 py-12 md:py-16 grid md:grid-cols-[16rem_1fr] gap-10 md:gap-14 items-center">
+        <img src={h.cover} alt={`غلاف قصة ${h.title}`} class="w-[min(16rem,70%)] md:w-full justify-self-center rounded-md shadow-[0_30px_50px_-20px_rgba(60,30,10,.55)]" />
+        <div>
+          <a href="/heroes/" class="inline-flex items-center gap-2 no-underline text-[var(--hmut)] hover:text-[var(--hr)]"><span class="num !w-7 !h-7 !text-base">{ar(h.n)}</span>{series.title}</a>
+          <h1 class="disp text-[var(--hr)] text-6xl md:text-7xl mt-4">{h.title}</h1>
+          <p class="disp text-2xl text-[var(--hink)] mt-2">قصة البطل {h.hero}</p>
+          <p class="mt-5 text-[1.1rem] leading-[2] max-w-[36rem]">{h.summary}</p>
+          <p class="mt-2 text-[0.95rem] text-[var(--hmut)]">تأليف: {series.authors}</p>
+          
+          <div class="mt-6 grid gap-3 max-w-[24rem]">
+            <DownloadButton id={`hero-${h.slug}`} pdf={h.pdf} published={true} label="تحميل القصة" />
+            <a href={h.cardPdf} download class="flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-[var(--hr)] text-[var(--hr)] no-underline font-medium hover:bg-[var(--hr)] hover:text-white transition-colors">اطبع بطاقة البطل</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+  </article>
+</Base>
