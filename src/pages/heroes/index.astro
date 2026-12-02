@@ -5,7 +5,7 @@ import { series, heroes, ar } from "../../data/heroes";
 const slots = Array.from({ length: series.total }, (_, i) => heroes.find((h) => h.n === i + 1) ?? { n: i + 1 });
 const first = heroes[0];
 ---
-<Base title={series.title} description={series.intro} image={first.cover}>
+<Base title={`${series.title} (قصص للأطفال)`} description={series.intro} image={first.cover}>
   <HeroesStyle />
   <div class="heroes">
     <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>

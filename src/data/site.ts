@@ -25,7 +25,7 @@ export const nav = [
   { href: "/cv/", label: "السيرة الذاتية" },
   { href: "/articles/", label: "المقالات" },
   { href: "/studies/", label: "الدراسات المنشورة" },
-  { href: "/heroes/", label: "أبطال الجمهورية" },
+  { href: "/heroes/", label: "أبطال الجمهورية (قصص للأطفال)", short: "أبطال الجمهورية" },
   { href: "/infographics/", label: "أرشيف الإنفوجرافيك" },
 ];
 export const notebook = { href: "/notebook/", label: "مفكرة الباحث الذكية" };
