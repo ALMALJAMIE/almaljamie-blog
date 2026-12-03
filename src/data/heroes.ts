@@ -8,7 +8,7 @@ export const series = {
 
 export type Hero = {
   n: number; slug: string; title: string; hero: string; summary: string;
-  facts: [string, string][]; cover: string; pdf: string; cardPdf: string;
+  facts: [string, string][]; cover: string; pdf: string;
 };
 
 export const heroes: Hero[] = [
@@ -21,7 +21,6 @@ export const heroes: Hero[] = [
     facts: [["الميلاد", "1956، خمر، محافظة عمران"], ["الموقع", "قائد اللواء 310، عمران"], ["الاستشهاد", "8 يوليو 2014"], ["لقبه", "حارس البوابة"]],
     cover: "/heroes/1/cover.jpg",
     pdf: "/heroes/1/hares-albawaba.pdf",
-    cardPdf: "/heroes/1/batakat-albatal.pdf",
   },
 ];
 

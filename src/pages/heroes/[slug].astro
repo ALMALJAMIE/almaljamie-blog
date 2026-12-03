@@ -20,9 +20,8 @@ const { h } = Astro.props;
           <p class="mt-5 text-[1.1rem] leading-[2] max-w-[36rem]">{h.summary}</p>
           <p class="mt-2 text-[0.95rem] text-[var(--hmut)]">تأليف: {series.authors}</p>
           
-          <div class="mt-6 grid gap-3 max-w-[24rem]">
+          <div class="mt-6 max-w-[24rem]">
             <DownloadButton id={`hero-${h.slug}`} pdf={h.pdf} published={true} label="تحميل القصة" />
-            <a href={h.cardPdf} download class="flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-[var(--hr)] text-[var(--hr)] no-underline font-medium hover:bg-[var(--hr)] hover:text-white transition-colors">اطبع بطاقة البطل</a>
           </div>
         </div>
       </div>
