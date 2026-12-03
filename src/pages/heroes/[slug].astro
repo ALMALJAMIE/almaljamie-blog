@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import HeroesStyle from "../../components/HeroesStyle.astro";
 import DownloadButton from "../../components/DownloadButton.astro";
+import ViewCount from "../../components/ViewCount.astro";
 import { series, heroes, ar } from "../../data/heroes";
 export function getStaticPaths() { return heroes.map((h) => ({ params: { slug: h.slug }, props: { h } })); }
 const { h } = Astro.props;
@@ -18,7 +19,7 @@ const { h } = Astro.props;
           <h1 class="disp text-[var(--hr)] text-6xl md:text-7xl mt-4">{h.title}</h1>
           <p class="disp text-2xl text-[var(--hink)] mt-2">قصة البطل {h.hero}</p>
           <p class="mt-5 text-[1.1rem] leading-[2] max-w-[36rem]">{h.summary}</p>
-          <p class="mt-2 text-[0.95rem] text-[var(--hmut)]">تأليف: {series.authors}</p>
+          <p class="mt-2 text-[0.95rem] text-[var(--hmut)] flex flex-wrap gap-x-5 gap-y-1"><span>تأليف: {series.authors}</span><ViewCount stat={`view-hero-${h.slug}`} kind="watch" hit /></p>
           
           <div class="mt-6 max-w-[24rem]">
             <DownloadButton id={`hero-${h.slug}`} pdf={h.pdf} published={true} label="تحميل القصة" />
