@@ -1,9 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
 import HeroesStyle from "../../components/HeroesStyle.astro";
-import { series, heroes, ar } from "../../data/heroes";
+import { series, heroes, upcoming, ar } from "../../data/heroes";
 import ViewCount from "../../components/ViewCount.astro";
-const slots = Array.from({ length: series.total }, (_, i) => heroes.find((h) => h.n === i + 1) ?? { n: i + 1 });
+const slots = Array.from({ length: series.total }, (_, i) => heroes.find((h) => h.n === i + 1) ?? upcoming.find((u) => u.n === i + 1) ?? { n: i + 1 });
 const first = heroes[0];
 ---
 <Base title={`${series.title} (قصص للأطفال)`} description={series.intro} image={first.cover}>
@@ -33,7 +33,7 @@ const first = heroes[0];
 
     <section class="max-w-6xl mx-auto px-5 py-16">
       <h2 class="disp text-4xl text-[var(--hink)] mb-2">القصص الثلاثون</h2>
-      <p class="text-[var(--hmut)] mb-10">تُرتَّب القصص بالرقم كما تصدر. القصص التي لم تصدر بعد تظهر بأرقامها.</p>
+      <p class="text-[var(--hmut)] mb-10">تُرتَّب القصص بالرقم كما تصدر. القصص القادمة تظهر بغلافها حين يجهز، أو برقمها.</p>
       <ol class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-10 list-none p-0">
         {slots.map((s) => "slug" in s ? (
           <li>
@@ -42,6 +42,12 @@ const first = heroes[0];
               <div class="mt-3 flex items-center gap-2"><span class="num !w-7 !h-7 !text-base">{ar(s.n)}</span><span class="disp text-xl text-[var(--hr)]">{s.title}</span></div>
               <p class="text-[0.92rem] text-[var(--hmut)] mt-0.5 flex flex-wrap gap-x-3"><span>{s.hero}</span><ViewCount stat={`view-hero-${s.slug}`} kind="watch" /></p>
             </a>
+          </li>
+        ) : "cover" in s ? (
+          <li aria-label={`القصة ${s.n}: ${s.title}، تصدر قريبًا`}>
+            <img src={s.cover} alt="" loading="lazy" class="w-full aspect-[834/1146] object-cover rounded-md shadow-[0_14px_24px_-14px_rgba(60,30,10,.45)]" />
+            <div class="mt-3 flex items-center gap-2"><span class="num !w-7 !h-7 !text-base !bg-[var(--hmut)]">{ar(s.n)}</span><span class="disp text-xl text-[var(--hink)]">{s.title}</span></div>
+            <p class="text-[0.92rem] text-[var(--hmut)] mt-0.5">{s.hero}، تصدر قريبًا</p>
           </li>
         ) : (
           <li aria-label={`القصة ${s.n}، لم تصدر بعد`}>
