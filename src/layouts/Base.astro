@@ -71,7 +71,7 @@ const socials = activeSocials();
         {nav.map((l) => (
           <a href={l.href} aria-current={isActive(l.href) ? "page" : undefined}
              class:list={["relative px-2.5 py-2 no-underline transition-colors hover:text-indigo dark:hover:text-saffron",
-               isActive(l.href) ? "text-indigo dark:text-saffron after:absolute after:inset-x-2.5 after:-bottom-[1px] after:h-[2px] after:bg-saffron" : "text-[var(--muted)]"]}>{l.sub ? <span class="flex flex-col items-center leading-none">{l.short}<span class="mt-1.5 text-[0.66rem] font-normal opacity-80">{l.sub}</span></span> : l.label}</a>
+               isActive(l.href) ? "text-indigo dark:text-saffron after:absolute after:inset-x-2.5 after:-bottom-[1px] after:h-[2px] after:bg-saffron" : "text-[var(--muted)]"]}>{l.sub ? <span class="flex flex-col items-center leading-none">{l.short}<span class="mt-1.5 text-[0.68rem] font-medium text-[#a3201b] dark:text-[#e0645b]">{l.sub}</span></span> : l.label}</a>
         ))}
       </nav>
 
