@@ -30,4 +30,5 @@ export const ar = (n: number) => n.toLocaleString("ar-EG");
 export const upcoming = [
   { n: 2, title: "السورُ الأخير", hero: "صادق مكرم", cover: "/heroes/2/cover.jpg" },
   { n: 3, title: "رجلُ الحوار", hero: "محمد قحطان", cover: "/heroes/3/cover.jpg" },
+  { n: 4, title: "سدُّ مأرب", hero: "عبدالرب الشدادي", cover: "/heroes/4/cover.jpg" },
 ];
