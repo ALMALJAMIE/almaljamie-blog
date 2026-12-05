@@ -5,7 +5,7 @@ import { series, heroes, upcoming, ar } from "../../data/heroes";
 import ViewCount from "../../components/ViewCount.astro";
 const slots = Array.from({ length: series.total }, (_, i) => heroes.find((h) => h.n === i + 1) ?? upcoming.find((u) => u.n === i + 1) ?? { n: i + 1 });
 const first = heroes[0];
-const covers = [...heroes, ...upcoming].sort((a, b) => a.n - b.n);
+const covers = [...heroes, ...upcoming].sort((a, b) => a.n - b.n).slice(0, 12); // الواجهة تثبت على أول ١٢ غلافًا
 const tilt = [-4, 3, -2, 4, -3, 2, -5, 3, -2, 5, -3, 2];
 ---
 <Base title={`${series.title} (قصص للأطفال)`} description={series.intro} image={first.cover}>
