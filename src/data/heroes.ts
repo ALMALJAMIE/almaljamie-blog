@@ -32,4 +32,5 @@ export const upcoming = [
   { n: 3, title: "رجلُ الحوار", hero: "محمد قحطان", cover: "/heroes/3/cover.jpg" },
   { n: 4, title: "سدُّ مأرب", hero: "عبدالرب الشدادي", cover: "/heroes/4/cover.jpg" },
   { n: 5, title: "شهيدُ القرآن", hero: "صالح حنتوس", cover: "/heroes/5/cover.jpg" },
+  { n: 6, title: "حارسُ الجبل", hero: "رائد الكحلاني", cover: "/heroes/6/cover.jpg" },
 ];
