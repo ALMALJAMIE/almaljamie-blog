@@ -41,4 +41,5 @@ export const upcoming = [
   { n: 12, title: "عدسةُ تعز", hero: "وائل العبسي", cover: "/heroes/12/cover.jpg" },
   { n: 13, title: "وهجُ الجمهورية", hero: "نايف الجماعي", cover: "/heroes/13/cover.jpg" },
   { n: 14, title: "قائدُ أول لواء", hero: "أحمد يحيى الأبارة", cover: "/heroes/14/cover.jpg" },
+  { n: 15, title: "صقرُ يافع", hero: "أحمد سيف اليافعي", cover: "/heroes/15/cover.jpg" },
 ];
