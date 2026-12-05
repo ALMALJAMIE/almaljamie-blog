@@ -40,4 +40,5 @@ export const upcoming = [
   { n: 11, title: "العائدُ إلى الميدان", hero: "محمد عبدالسلام الصباحي", cover: "/heroes/11/cover.jpg" },
   { n: 12, title: "عدسةُ تعز", hero: "وائل العبسي", cover: "/heroes/12/cover.jpg" },
   { n: 13, title: "وهجُ الجمهورية", hero: "نايف الجماعي", cover: "/heroes/13/cover.jpg" },
+  { n: 14, title: "قائدُ أول لواء", hero: "أحمد يحيى الأبارة", cover: "/heroes/14/cover.jpg" },
 ];
