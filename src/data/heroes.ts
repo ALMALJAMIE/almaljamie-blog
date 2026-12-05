@@ -43,4 +43,5 @@ export const upcoming = [
   { n: 14, title: "قائدُ أول لواء", hero: "أحمد يحيى الأبارة", cover: "/heroes/14/cover.jpg" },
   { n: 15, title: "صقرُ يافع", hero: "أحمد سيف اليافعي", cover: "/heroes/15/cover.jpg" },
   { n: 16, title: "نحلةُ تعز", hero: "ريهام البدر", cover: "/heroes/16/cover.jpg" },
+  { n: 17, title: "صاحبُ الطلقة الأولى", hero: "عدنان الحمادي", cover: "/heroes/17/cover.jpg" },
 ];
