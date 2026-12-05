@@ -34,4 +34,5 @@ export const upcoming = [
   { n: 5, title: "شهيدُ القرآن", hero: "صالح حنتوس", cover: "/heroes/5/cover.jpg" },
   { n: 6, title: "حارسُ الجبل", hero: "رائد الكحلاني", cover: "/heroes/6/cover.jpg" },
   { n: 7, title: "فارسُ البلق", hero: "عبدالغني شعلان", cover: "/heroes/7/cover.jpg" },
+  { n: 8, title: "صوتُ إب", hero: "حمدي «المكحل»", cover: "/heroes/8/cover.jpg" },
 ];
