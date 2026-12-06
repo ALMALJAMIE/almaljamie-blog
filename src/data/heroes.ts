@@ -29,7 +29,7 @@ export const ar = (n: number) => n.toLocaleString("ar-EG");
 // قصص أُعلن عنها ولم تصدر بعد: يظهر غلافها في الرف دون رابط
 export const upcoming = [
   { n: 2, title: "السورُ الأخير", hero: "صادق مكرم", cover: "/heroes/2/cover.jpg" },
-  { n: 3, title: "رجلُ الحوار", hero: "محمد قحطان", cover: "/heroes/3/cover.jpg" },
+  { n: 3, title: "رجلُ الحوار", hero: "محمد قحطان", cover: "/heroes/3/cover-2.jpg" },
   { n: 4, title: "سدُّ مأرب", hero: "عبدالرب الشدادي", cover: "/heroes/4/cover.jpg" },
   { n: 5, title: "شهيدُ القرآن", hero: "صالح حنتوس", cover: "/heroes/5/cover.jpg" },
   { n: 6, title: "حارسُ الجبل", hero: "رائد الكحلاني", cover: "/heroes/6/cover.jpg" },
