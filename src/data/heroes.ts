@@ -46,4 +46,5 @@ export const upcoming = [
   { n: 17, title: "صاحبُ الطلقة الأولى", hero: "عدنان الحمادي", cover: "/heroes/17/cover.jpg" },
   { n: 18, title: "شهيدةُ رمضان", hero: "جهاد الأصبحي", cover: "/heroes/18/cover-2.jpg" },
   { n: 19, title: "معلّمةُ القرآن", hero: "مشيرة الصبري", cover: "/heroes/19/cover.jpg" },
+  { n: 20, title: "طفلةُ الماء", hero: "رويدا وأخوها عمري", cover: "/heroes/20/cover.jpg" },
 ];
