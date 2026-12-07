@@ -11,7 +11,10 @@ export type Hero = {
   facts: [string, string][]; cover: string; pdf: string;
 };
 
-export const heroes: Hero[] = [
+export const heroes: Hero[] = [];
+
+// قصص جاهزة أُعيدت إلى «قريبًا»: تُنقل إلى heroes حين تُنشر من جديد
+export const parked: Hero[] = [
   {
     n: 1,
     slug: "hares-albawaba",
@@ -28,6 +31,7 @@ export const ar = (n: number) => n.toLocaleString("ar-EG");
 
 // قصص أُعلن عنها ولم تصدر بعد: يظهر غلافها في الرف دون رابط
 export const upcoming = [
+  { n: 1, title: "حارسُ البوابة", hero: "حميد القشيبي", cover: "/heroes/1/cover.jpg" },
   { n: 2, title: "السورُ الأخير", hero: "صادق مكرم", cover: "/heroes/2/cover.jpg" },
   { n: 3, title: "رجلُ الحوار", hero: "محمد قحطان", cover: "/heroes/3/cover-2.jpg" },
   { n: 4, title: "سدُّ مأرب", hero: "عبدالرب الشدادي", cover: "/heroes/4/cover.jpg" },

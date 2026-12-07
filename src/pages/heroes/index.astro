@@ -8,7 +8,7 @@ const first = heroes[0];
 const covers = [...heroes, ...upcoming].sort((a, b) => a.n - b.n).slice(0, 12); // الواجهة تثبت على أول ١٢ غلافًا
 const tilt = [-4, 3, -2, 4, -3, 2, -5, 3, -2, 5, -3, 2];
 ---
-<Base title={`${series.title} (قصص للأطفال)`} description={series.intro} image={first.cover}>
+<Base title={`${series.title} (قصص للأطفال)`} description={series.intro} image={(first ?? upcoming[0]).cover}>
   <HeroesStyle />
   <div class="heroes">
     <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -25,7 +25,9 @@ const tilt = [-4, 3, -2, 4, -3, 2, -5, 3, -2, 5, -3, 2];
               {slots.map((s) => <span class={`h-2.5 rounded-[2px] ${"slug" in s ? "bg-[var(--hr)]" : "bg-[var(--hwash)]"}`}></span>)}
             </div>
           </div>
+{first && (
           <a href={`/heroes/${first.slug}/`} class="inline-flex mt-9 items-center gap-3 rounded-full bg-[var(--hr)] text-white px-7 py-3.5 text-[1.05rem] no-underline hover:bg-[var(--hr-2)]">اقرأ القصة الأولى: {first.title}</a>
+          )}
         </div>
         <div class="collage justify-self-center w-full max-w-[30rem]" aria-label="أغلفة قصص السلسلة">
           {covers.map((c, i) => (
