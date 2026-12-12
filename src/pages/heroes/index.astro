@@ -4,7 +4,7 @@ import HeroesStyle from "../../components/HeroesStyle.astro";
 import { series, heroes, upcoming, ar } from "../../data/heroes";
 import ViewCount from "../../components/ViewCount.astro";
 const slots = Array.from({ length: series.total }, (_, i) => heroes.find((h) => h.n === i + 1) ?? upcoming.find((u) => u.n === i + 1) ?? { n: i + 1 });
-const first = heroes[0];
+const first = [...heroes].sort((a, b) => b.n - a.n)[0];
 const covers = [...heroes, ...upcoming].sort((a, b) => a.n - b.n).slice(0, 12); // الواجهة تثبت على أول ١٢ غلافًا
 const tilt = [-4, 3, -2, 4, -3, 2, -5, 3, -2, 5, -3, 2];
 ---
@@ -26,7 +26,7 @@ const tilt = [-4, 3, -2, 4, -3, 2, -5, 3, -2, 5, -3, 2];
             </div>
           </div>
 {first && (
-          <a href={`/heroes/${first.slug}/`} class="inline-flex mt-9 items-center gap-3 rounded-full bg-[var(--hr)] text-white px-7 py-3.5 text-[1.05rem] no-underline hover:bg-[var(--hr-2)]">اقرأ القصة الأولى: {first.title}</a>
+          <a href={`/heroes/${first.slug}/`} class="inline-flex mt-9 items-center gap-3 rounded-full bg-[var(--hr)] text-white px-7 py-3.5 text-[1.05rem] no-underline hover:bg-[var(--hr-2)]">اقرأ أحدث قصة: {first.title}</a>
           )}
         </div>
         <div class="collage justify-self-center w-full max-w-[30rem]" aria-label="أغلفة قصص السلسلة">

@@ -11,7 +11,18 @@ export type Hero = {
   facts: [string, string][]; cover: string; pdf: string;
 };
 
-export const heroes: Hero[] = [];
+export const heroes: Hero[] = [
+  {
+    n: 3,
+    slug: "rajul-alhiwar",
+    title: "رجلُ الحوار",
+    hero: "محمد قحطان",
+    summary: "طفلة تسأل أباها: أين جدي؟ ولماذا لا يعود؟ فيحكي لها سيرته من أولها، يوم كان فتى في الأصروم بين جبال إب الخضراء.",
+    facts: [],
+    cover: "/heroes/3/cover-3.jpg",
+    pdf: "/heroes/3/rajul-alhiwar.pdf",
+  },
+];
 
 // قصص جاهزة أُعيدت إلى «قريبًا»: تُنقل إلى heroes حين تُنشر من جديد
 export const parked: Hero[] = [
@@ -33,7 +44,6 @@ export const ar = (n: number) => n.toLocaleString("ar-EG");
 export const upcoming = [
   { n: 1, title: "حارسُ البوابة", hero: "حميد القشيبي", cover: "/heroes/1/cover.jpg" },
   { n: 2, title: "السورُ الأخير", hero: "صادق مكرم", cover: "/heroes/2/cover.jpg" },
-  { n: 3, title: "رجلُ الحوار", hero: "محمد قحطان", cover: "/heroes/3/cover-2.jpg" },
   { n: 4, title: "سدُّ مأرب", hero: "عبدالرب الشدادي", cover: "/heroes/4/cover.jpg" },
   { n: 5, title: "شهيدُ القرآن", hero: "صالح حنتوس", cover: "/heroes/5/cover.jpg" },
   { n: 6, title: "حارسُ الجبل", hero: "رائد الكحلاني", cover: "/heroes/6/cover.jpg" },
