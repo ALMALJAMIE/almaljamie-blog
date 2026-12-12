@@ -1,7 +1,7 @@
 ---
 // زر تنزيل الدراسة مع عدّاد مرات التنزيل
-interface Props { id: string; pdf?: string; pages?: number; published: boolean; label?: string }
-const { id, pdf, pages, published, label = "تنزيل الدراسة" } = Astro.props;
+interface Props { id: string; pdf?: string; pages?: number; published: boolean; label?: string; compact?: boolean }
+const { id, pdf, pages, published, label = "تنزيل الدراسة", compact = false } = Astro.props;
 import { statSync } from "node:fs";
 // حجم الملف يظهر للقارئ قبل التنزيل
 let size = "";
@@ -10,16 +10,16 @@ try { if (pdf) { const b = statSync(`public${decodeURI(pdf)}`).size; size = b >=
 {pdf ? (
   <div>
   <div class="flex items-stretch gap-2">
-    <a href={pdf} download data-dl={id} class="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo text-white font-medium no-underline hover:bg-indigo-deep dark:bg-saffron dark:text-ink transition-colors">
+    <a href={pdf} download data-dl={id} class:list={["flex-1 flex items-center justify-center gap-2 rounded-xl bg-indigo text-white font-medium no-underline hover:bg-indigo-deep dark:bg-saffron dark:text-ink transition-colors", compact ? "py-2 text-[0.9rem]" : "py-3"]}>
       <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-      {label} (PDF){pages ? ` · ${pages} صفحة` : ""}
+      {label}{compact ? "" : " (PDF)"}{pages ? ` · ${pages} صفحة` : ""}
     </a>
-    <span class="shrink-0 min-w-[5.5rem] flex flex-col items-center justify-center px-3 rounded-xl border border-[var(--rule)] leading-tight" title="عدد مرات التنزيل">
+    <span class:list={["shrink-0 flex flex-col items-center justify-center px-3 rounded-xl border border-[var(--rule)] leading-tight", compact ? "min-w-[3.6rem] px-2" : "min-w-[5.5rem]"]} title="عدد مرات التنزيل">
       <span data-count={id} class="text-[1.05rem] font-bold tabular-nums">…</span>
       <span class="text-[0.75rem] text-[var(--muted)]">تنزيل</span>
     </span>
   </div>
-  {size && <p class="mt-1.5 text-[0.8rem] text-[var(--muted)]">حجم الملف: {size}</p>}
+  {size && !compact && <p class="mt-1.5 text-[0.8rem] text-[var(--muted)]">حجم الملف: {size}</p>}
   <p data-inapp-note={id} hidden class="mt-2 rounded-lg bg-saffron/15 px-3 py-2 text-[0.88rem] leading-[1.8]">
     أنت تتصفح من داخل تطبيق فيسبوك أو إنستغرام. سيُفتح الملف في متصفح الجوال ويبدأ تنزيله، وقد تظهر صفحة فارغة أثناء ذلك. تابع التنزيل من شريط الإشعارات أو من مجلد التنزيلات.
   </p>
