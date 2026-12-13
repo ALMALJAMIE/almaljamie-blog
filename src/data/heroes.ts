@@ -13,6 +13,16 @@ export type Hero = {
 
 export const heroes: Hero[] = [
   {
+    n: 1,
+    slug: "hares-albawaba",
+    title: "حارس البوابة",
+    hero: "حميد القشيبي",
+    summary: "طفل من جبال خمر صار قائدًا للواء 310 في عمران، ووقف على باب صنعاء الشمالي حتى استشهد دونه.",
+    facts: [["الميلاد", "1956، خمر، محافظة عمران"], ["الموقع", "قائد اللواء 310، عمران"], ["الاستشهاد", "8 يوليو 2014"], ["لقبه", "حارس البوابة"]],
+    cover: "/heroes/1/cover-2.jpg",
+    pdf: "/heroes/1/hares-albawaba.pdf",
+  },
+  {
     n: 3,
     slug: "rajul-alhiwar",
     title: "رجلُ الحوار",
@@ -25,24 +35,12 @@ export const heroes: Hero[] = [
 ];
 
 // قصص جاهزة أُعيدت إلى «قريبًا»: تُنقل إلى heroes حين تُنشر من جديد
-export const parked: Hero[] = [
-  {
-    n: 1,
-    slug: "hares-albawaba",
-    title: "حارس البوابة",
-    hero: "حميد القشيبي",
-    summary: "طفل من جبال خمر صار قائدًا للواء 310 في عمران، ووقف على باب صنعاء الشمالي حتى استشهد دونه.",
-    facts: [["الميلاد", "1956، خمر، محافظة عمران"], ["الموقع", "قائد اللواء 310، عمران"], ["الاستشهاد", "8 يوليو 2014"], ["لقبه", "حارس البوابة"]],
-    cover: "/heroes/1/cover.jpg",
-    pdf: "/heroes/1/hares-albawaba.pdf",
-  },
-];
+export const parked: Hero[] = [];
 
 export const ar = (n: number) => n.toLocaleString("ar-EG");
 
 // قصص أُعلن عنها ولم تصدر بعد: يظهر غلافها في الرف دون رابط
 export const upcoming = [
-  { n: 1, title: "حارسُ البوابة", hero: "حميد القشيبي", cover: "/heroes/1/cover.jpg" },
   { n: 2, title: "السورُ الأخير", hero: "صادق مكرم", cover: "/heroes/2/cover.jpg" },
   { n: 4, title: "سدُّ مأرب", hero: "عبدالرب الشدادي", cover: "/heroes/4/cover.jpg" },
   { n: 5, title: "شهيدُ القرآن", hero: "صالح حنتوس", cover: "/heroes/5/cover.jpg" },
