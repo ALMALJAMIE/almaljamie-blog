@@ -55,7 +55,7 @@ const tilt = [-4, 3, -2, 4, -3, 2, -5, 3, -2, 5, -3, 2];
           </li>
         ) : "cover" in s ? (
           <li aria-label={`القصة ${s.n}: ${s.title}، تصدر قريبًا`}>
-            <img src={s.cover} alt="" loading="lazy" class="w-full aspect-[834/1146] object-cover rounded-md shadow-[0_14px_24px_-14px_rgba(60,30,10,.45)]" />
+            <img src={s.cover} alt="" loading="lazy" class="soon w-full aspect-[834/1146] object-cover rounded-md shadow-[0_14px_24px_-14px_rgba(60,30,10,.25)]" />
             <div class="mt-3 flex items-center gap-2"><span class="num !w-7 !h-7 !text-base !bg-[var(--hmut)]">{ar(s.n)}</span><span class="disp text-xl text-[var(--hink)]">{s.title}</span></div>
             <p class="text-[0.92rem] text-[var(--hmut)] mt-0.5">{s.hero}، تصدر قريبًا</p>
           </li>
@@ -77,6 +77,8 @@ const tilt = [-4, 3, -2, 4, -3, 2, -5, 3, -2, 5, -3, 2];
     .collage span { transform: rotate(var(--r)); transition: transform .4s; }
     .collage span:hover { transform: rotate(0) scale(1.08); position: relative; z-index: 2; }
     .collage img { width: 100%; aspect-ratio: 834/1146; object-fit: cover; border-radius: 3px; border: 3px solid #fff; box-shadow: 0 10px 18px -10px rgba(60,30,10,.55); }
-    @media (prefers-reduced-motion: reduce) { .collage span { transition: none; } }
+    .soon { filter: grayscale(1); opacity: .45; transition: filter .4s, opacity .4s; }
+    li:hover .soon { filter: grayscale(.4); opacity: .75; }
+    @media (prefers-reduced-motion: reduce) { .collage span, .soon { transition: none; } }
   </style>
 </Base>
