@@ -23,6 +23,16 @@ export const heroes: Hero[] = [
     pdf: "/heroes/1/hares-albawaba.pdf",
   },
   {
+    n: 2,
+    slug: "almuqatil-alakhir",
+    title: "المقاتلُ الأخير",
+    hero: "صادق مكرم",
+    summary: "ولد من ناعط صار ضابطًا لا يسكت عن الظلم، ووعد ألّا يدخل الحوثيون صنعاء وهو حي، فخرج إليهم في شملان ووفى بوعده.",
+    facts: [["الميلاد", "1966، ناعط، محافظة عمران"], ["الموقع", "شملان، المدخل الشمالي لصنعاء"], ["الاستشهاد", "16 سبتمبر 2014"], ["لقبه", "المقاتل الأخير"]],
+    cover: "/heroes/2/cover-2.jpg",
+    pdf: "/heroes/2/almuqatil-alakhir.pdf",
+  },
+  {
     n: 3,
     slug: "rajul-alhiwar",
     title: "رجلُ الحوار",
@@ -41,7 +51,6 @@ export const ar = (n: number) => n.toLocaleString("ar-EG");
 
 // قصص أُعلن عنها ولم تصدر بعد: يظهر غلافها في الرف دون رابط
 export const upcoming = [
-  { n: 2, title: "السورُ الأخير", hero: "صادق مكرم", cover: "/heroes/2/cover.jpg" },
   { n: 4, title: "سدُّ مأرب", hero: "عبدالرب الشدادي", cover: "/heroes/4/cover.jpg" },
   { n: 5, title: "شهيدُ القرآن", hero: "صالح حنتوس", cover: "/heroes/5/cover.jpg" },
   { n: 6, title: "حارسُ الجبل", hero: "رائد الكحلاني", cover: "/heroes/6/cover.jpg" },
