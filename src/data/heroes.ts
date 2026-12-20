@@ -78,7 +78,7 @@ export const upcoming = [
   { n: 15, title: "صقرُ يافع", hero: "أحمد سيف اليافعي", cover: "/heroes/15/cover.jpg" },
   { n: 16, title: "نحلةُ تعز", hero: "ريهام البدر", cover: "/heroes/16/cover.jpg" },
   { n: 17, title: "صاحبُ الطلقة الأولى", hero: "عدنان الحمادي", cover: "/heroes/17/cover.jpg" },
-  { n: 18, title: "شهيدةُ رمضان", hero: "جهاد الأصبحي", cover: "/heroes/18/cover-2.jpg" },
+  { n: 18, title: "الإكليلةُ جهاد", hero: "جهاد الأصبحي", cover: "/heroes/18/cover-3.jpg" },
   { n: 19, title: "معلّمةُ القرآن", hero: "مشيرة الصبري", cover: "/heroes/19/cover.jpg" },
   { n: 20, title: "طفلةُ الماء", hero: "رويدا وأخوها عمري", cover: "/heroes/20/cover.jpg" },
   { n: 21, title: "روحُ تعز", hero: "وهيب الهوري", cover: "/heroes/21/cover.jpg" },
