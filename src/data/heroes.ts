@@ -42,6 +42,16 @@ export const heroes: Hero[] = [
     cover: "/heroes/3/cover-3.jpg",
     pdf: "/heroes/3/rajul-alhiwar.pdf",
   },
+  {
+    n: 4,
+    slug: "sadd-marib",
+    title: "سدُّ مأرب",
+    hero: "عبدالرب الشدادي",
+    summary: "أبٌ يجلس مع ابنه مازن على حجارة سد مأرب القديم، ويحكي له كيف صار رجلٌ من قرية الغول سدًّا من الرجال وقف في وجه السيل حتى لا تسقط مأرب.",
+    facts: [["الميلاد", "1963، الغول، مديرية العبدية، مأرب"], ["الموقع", "قائد المنطقة العسكرية الثالثة، مأرب"], ["الاستشهاد", "7 أكتوبر 2016، صرواح"], ["لقبه", "سد مأرب"]],
+    cover: "/heroes/4/cover-2.jpg",
+    pdf: "/heroes/4/sadd-marib.pdf",
+  },
 ];
 
 // قصص جاهزة أُعيدت إلى «قريبًا»: تُنقل إلى heroes حين تُنشر من جديد
@@ -51,7 +61,6 @@ export const ar = (n: number) => n.toLocaleString("ar-EG");
 
 // قصص أُعلن عنها ولم تصدر بعد: يظهر غلافها في الرف دون رابط
 export const upcoming = [
-  { n: 4, title: "سدُّ مأرب", hero: "عبدالرب الشدادي", cover: "/heroes/4/cover.jpg" },
   { n: 5, title: "شهيدُ القرآن", hero: "صالح حنتوس", cover: "/heroes/5/cover.jpg" },
   { n: 6, title: "حارسُ الجبل", hero: "رائد الكحلاني", cover: "/heroes/6/cover.jpg" },
   { n: 7, title: "فارسُ البلق", hero: "عبدالغني شعلان", cover: "/heroes/7/cover.jpg" },
