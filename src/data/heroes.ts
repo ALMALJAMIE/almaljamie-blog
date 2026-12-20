@@ -8,7 +8,7 @@ export const series = {
 
 export type Hero = {
   n: number; slug: string; title: string; hero: string; summary: string;
-  facts: [string, string][]; cover: string; pdf: string;
+  facts: [string, string][]; cover: string; pdf: string; keywords?: string[];
 };
 
 export const heroes: Hero[] = [
@@ -21,6 +21,7 @@ export const heroes: Hero[] = [
     facts: [["الميلاد", "1956، خمر، محافظة عمران"], ["الموقع", "قائد اللواء 310، عمران"], ["الاستشهاد", "8 يوليو 2014"], ["لقبه", "حارس البوابة"]],
     cover: "/heroes/1/cover-2.jpg",
     pdf: "/heroes/1/hares-albawaba.pdf",
+    keywords: ["حميد القشيبي", "حارس البوابة", "اللواء 310", "عمران", "خمر", "2014", "أبطال الجمهورية", "قصص أطفال", "أدب الطفل اليمني", "الجمهورية اليمنية"],
   },
   {
     n: 2,
@@ -31,6 +32,7 @@ export const heroes: Hero[] = [
     facts: [["الميلاد", "1966، ناعط، محافظة عمران"], ["الموقع", "شملان، المدخل الشمالي لصنعاء"], ["الاستشهاد", "16 سبتمبر 2014"], ["لقبه", "المقاتل الأخير"]],
     cover: "/heroes/2/cover-2.jpg",
     pdf: "/heroes/2/almuqatil-alakhir.pdf",
+    keywords: ["صادق مكرم", "المقاتل الأخير", "ناعط", "شملان", "صنعاء", "سبتمبر 2014", "أبطال الجمهورية", "قصص أطفال", "أدب الطفل اليمني", "الجمهورية اليمنية"],
   },
   {
     n: 3,
@@ -41,6 +43,7 @@ export const heroes: Hero[] = [
     facts: [],
     cover: "/heroes/3/cover-3.jpg",
     pdf: "/heroes/3/rajul-alhiwar.pdf",
+    keywords: ["محمد قحطان", "رجل الحوار", "إب", "الأصروم", "أبطال الجمهورية", "قصص أطفال", "أدب الطفل اليمني", "الجمهورية اليمنية"],
   },
   {
     n: 4,
@@ -51,6 +54,7 @@ export const heroes: Hero[] = [
     facts: [["الميلاد", "1963، الغول، مديرية العبدية، مأرب"], ["الموقع", "قائد المنطقة العسكرية الثالثة، مأرب"], ["الاستشهاد", "7 أكتوبر 2016، صرواح"], ["لقبه", "سد مأرب"]],
     cover: "/heroes/4/cover-2.jpg",
     pdf: "/heroes/4/sadd-marib.pdf",
+    keywords: ["عبدالرب الشدادي", "سد مأرب", "مأرب", "المنطقة العسكرية الثالثة", "المطارح", "صرواح", "الغول", "العبدية", "أبطال الجمهورية", "قصص أطفال", "أدب الطفل اليمني", "الجمهورية اليمنية"],
   },
 ];
 

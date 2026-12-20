@@ -7,7 +7,7 @@ import { series, heroes, ar } from "../../data/heroes";
 export function getStaticPaths() { return heroes.map((h) => ({ params: { slug: h.slug }, props: { h } })); }
 const { h } = Astro.props;
 ---
-<Base title={`${h.title}: قصة البطل ${h.hero}`} description={h.summary} image={h.cover} type="article">
+<Base title={`${h.title}: قصة البطل ${h.hero}`} description={h.summary} image={h.cover} type="article" keywords={h.keywords ?? []}>
   <HeroesStyle />
   <article class="heroes">
     <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -24,6 +24,12 @@ const { h } = Astro.props;
           <div class="mt-6 max-w-[24rem]">
             <DownloadButton id={`hero-${h.slug}`} pdf={h.pdf} published={true} label="تحميل القصة" />
           </div>
+          {h.keywords && h.keywords.length > 0 && (
+            <div class="mt-6 flex flex-wrap items-center gap-2 max-w-[36rem]">
+              <span class="text-[var(--hmut)] me-1">كلمات مفتاحية:</span>
+              {h.keywords.map((t) => <span class="text-[0.92rem] px-3 py-1 rounded-full bg-[var(--hpaper)] border border-[var(--hwash)] text-[var(--hink)]">{t}</span>)}
+            </div>
+          )}
         </div>
       </div>
     </header>
