@@ -84,4 +84,5 @@ export const upcoming = [
   { n: 21, title: "طفلةُ الماء", hero: "رويدا وأخوها عمري", cover: "/heroes/20/cover.jpg" },
   { n: 22, title: "روحُ تعز", hero: "وهيب الهوري", cover: "/heroes/21/cover.jpg" },
   { n: 23, title: "خنساءُ تعز", hero: "خيزران قائد", cover: "/heroes/22/cover.jpg" },
+  { n: 24, title: "صبرًا آلَ جميل", hero: "عمّار وأبو بكر وعمرو وجمال جميل عبيد", cover: "/heroes/sabran-al-jamil/cover.jpg" },
 ];
