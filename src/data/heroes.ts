@@ -65,7 +65,7 @@ export const ar = (n: number) => n.toLocaleString("ar-EG");
 
 // قصص أُعلن عنها ولم تصدر بعد: يظهر غلافها في الرف دون رابط
 export const upcoming = [
-  { n: 5, title: "القائدُ الأمين", hero: "أمين الوائلي", cover: "/heroes/alqaid-alamin/cover.jpg" },
+  { n: 5, title: "أمينُ الجمهورية", hero: "أمين الوائلي", cover: "/heroes/amin-aljumhuriya/cover.jpg" },
   { n: 6, title: "قائدُ أول لواء", hero: "أحمد يحيى الأبارة", cover: "/heroes/14/cover.jpg" },
   { n: 7, title: "شهيدُ القرآن", hero: "صالح حنتوس", cover: "/heroes/5/cover.jpg" },
   { n: 8, title: "حارسُ الجبل", hero: "رائد الكحلاني", cover: "/heroes/6/cover.jpg" },
