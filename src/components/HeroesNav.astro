@@ -1,0 +1,24 @@
+---
+// شريط أقسام «أبطال الجمهورية»: يظهر أعلى الصفحات الثلاث
+interface Props { current: "republic" | "september" | "february" }
+const { current } = Astro.props;
+const items = [
+  { id: "republic", href: "/heroes/", label: "أبطال استعادة الجمهورية" },
+  { id: "february", href: "/heroes/february/", label: "أبطال فبراير" },
+  { id: "september", href: "/heroes/september/", label: "أبطال سبتمبر" },
+];
+---
+<nav class="seg" aria-label="أقسام أبطال الجمهورية">
+  {items.map((i) => <a href={i.href} aria-current={i.id === current ? "page" : undefined}>{i.label}</a>)}
+</nav>
+<style>
+  .seg { display:inline-flex; gap:4px; padding:4px; margin-bottom:1.75rem; border-radius:999px; background:rgba(255,255,255,.7); border:1px solid rgba(142,28,28,.15); box-shadow:0 6px 16px -12px rgba(60,30,10,.45); max-width:100%; overflow-x:auto; }
+  .seg a { white-space:nowrap; padding:.5rem 1rem; border-radius:999px; font-size:.98rem; text-decoration:none; color:var(--hink); transition:background .2s; }
+  .seg a:hover { background:rgba(142,28,28,.08); }
+  .seg a[aria-current] { background:var(--hr); color:#fff; }
+  @media (max-width: 640px) {
+    .seg { display:flex; width:100%; gap:2px; }
+    .seg a { flex:1 1 auto; text-align:center; padding:.5rem .5rem; font-size:.82rem; }
+  }
+  :global(.dark) .seg { background:rgba(255,255,255,.06); }
+</style>

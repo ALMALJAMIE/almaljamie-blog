@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import HeroesStyle from "../../components/HeroesStyle.astro";
+import HeroesNav from "../../components/HeroesNav.astro";
 import { series, heroes, upcoming, ar } from "../../data/heroes";
 import ViewCount from "../../components/ViewCount.astro";
 import DownloadButton from "../../components/DownloadButton.astro";
@@ -16,6 +17,7 @@ const tilt = [-4, 3, -2, 4, -3, 2, -5, 3, -2, 5, -3, 2];
     <section class="wash">
       <div class="max-w-6xl mx-auto px-5 py-14 md:py-20 grid md:grid-cols-[1.15fr_.85fr] gap-12 items-center">
         <div>
+          <HeroesNav current="republic" />
           <p class="text-[var(--hmut)] mb-3">سلسلة قصص للأطفال</p>
           <h1 class="disp text-[var(--hr)] text-6xl md:text-8xl">{series.title}</h1>
           <p class="mt-6 text-[1.15rem] leading-[2] text-[var(--hink)] max-w-[34rem]">{series.intro}</p>

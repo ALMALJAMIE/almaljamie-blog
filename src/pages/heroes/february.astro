@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import HeroesStyle from "../../components/HeroesStyle.astro";
+import HeroesNav from "../../components/HeroesNav.astro";
+---
+<Base title="أبطال فبراير" description="أبطال ١١ فبراير ٢٠١١.">
+  <HeroesStyle />
+  <div class="heroes">
+    <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section class="wash">
+      <div class="max-w-6xl mx-auto px-5 py-14 md:py-24 min-h-[60vh]">
+        <HeroesNav current="february" />
+        <h1 class="disp text-[var(--hr)] text-6xl md:text-8xl">أبطال فبراير</h1>
+        <p class="mt-6 text-[1.15rem] leading-[2] text-[var(--hink)] max-w-[34rem]">أبطال ١١ فبراير ٢٠١١.</p>
+        <p class="disp mt-10 text-4xl text-[var(--hmut)]">قريبًا</p>
+      </div>
+    </section>
+  </div>
+</Base>
