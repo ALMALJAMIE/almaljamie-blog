@@ -2,18 +2,62 @@
 import Base from "../../layouts/Base.astro";
 import HeroesStyle from "../../components/HeroesStyle.astro";
 import HeroesNav from "../../components/HeroesNav.astro";
+
+const desc = "قصص يمنيين خرجوا إلى ساحات التغيير والحرية في ١١ فبراير ٢٠١١، يحلمون بدولة مدنية يتساوى فيها الناس.";
+const frames = Array.from({ length: 12 }, (_, i) => i + 1);
+const tilt = [-4, 3, -2, 4, -3, 2, -5, 3, -2, 5, -3, 2];
+const ar = (n: number) => n.toLocaleString("ar-EG");
 ---
-<Base title="أبطال فبراير" description="أبطال ١١ فبراير ٢٠١١.">
+<Base title="أبطال فبراير" description={desc} image="/heroes/february/crowd.jpg">
   <HeroesStyle />
-  <div class="heroes">
+  <div class="heroes feb">
     <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
-    <section class="wash">
-      <div class="max-w-6xl mx-auto px-5 py-14 md:py-24 min-h-[60vh]">
-        <HeroesNav current="february" />
-        <h1 class="disp text-[var(--hr)] text-6xl md:text-8xl">أبطال فبراير</h1>
-        <p class="mt-6 text-[1.15rem] leading-[2] text-[var(--hink)] max-w-[34rem]">أبطال ١١ فبراير ٢٠١١.</p>
-        <p class="disp mt-10 text-4xl text-[var(--hmut)]">قريبًا</p>
+    <section class="feb-hero">
+      <div class="feb-photo" aria-hidden="true"></div>
+      <svg class="feb-ribbon" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 150 C 360 40, 720 230, 1440 70 L1440 112 C 720 268, 360 80, 0 190 Z" fill="#ce1126"/>
+        <path d="M0 190 C 360 80, 720 268, 1440 112 L1440 150 C 720 300, 360 120, 0 226 Z" fill="#ffffff"/>
+        <path d="M0 226 C 360 120, 720 300, 1440 150 L1440 220 L0 220 Z" fill="#151515"/>
+      </svg>
+      <div class="relative max-w-6xl mx-auto px-5 pt-14 pb-40 md:pt-20 md:pb-48 grid md:grid-cols-[1.15fr_.85fr] gap-12 items-center">
+        <div class="relative">
+          <span class="feb-eleven disp" aria-hidden="true">١١</span>
+          <HeroesNav current="february" />
+          <p class="text-[var(--hmut)] mb-3 relative">١١ فبراير ٢٠١١</p>
+          <h1 class="disp text-[var(--hr)] text-6xl md:text-8xl relative">أبطال فبراير</h1>
+          <blockquote class="feb-verse relative">
+            <p>إذا الشعبُ يومًا أرادَ الحياةَ<br />فلا بُدَّ أنْ يستجيبَ القدَرْ</p>
+            <cite>أبو القاسم الشابي</cite>
+          </blockquote>
+          <p class="mt-6 text-[1.15rem] leading-[2] text-[var(--hink)] max-w-[34rem] relative">{desc}</p>
+          <p class="mt-9 inline-flex items-center gap-3 rounded-full border-2 border-[var(--hr)] text-[var(--hr)] px-6 py-2.5 disp text-2xl relative">قريبًا</p>
+        </div>
+        <div class="collage justify-self-center w-full max-w-[30rem]" aria-label="إطارات قصص أبطال فبراير، تُملأ حين تصدر">
+          {frames.map((n, i) => (
+            <span class="block" style={`--r:${tilt[i % tilt.length]}deg`}>
+              <span class="slot"></span>
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   </div>
+  <style>
+    .feb-hero { position: relative; overflow: hidden; background: var(--hpaper); }
+    .feb-photo { position: absolute; inset: 0; background: url(/heroes/february/crowd.jpg) center 30% / cover; filter: grayscale(1) contrast(1.1); opacity: .13; }
+    .feb-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(251,247,239,.55) 0%, rgba(251,247,239,.1) 45%, rgba(251,247,239,.85) 75%); }
+    .feb-ribbon { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 150px; filter: drop-shadow(0 -6px 14px rgba(60,30,10,.12)); }
+    .feb-eleven { position: absolute; top: 4.5rem; left: -1rem; font-size: 15rem; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(206,17,38,.16); pointer-events: none; }
+    .feb-verse { margin-top: 1.5rem; padding-inline-start: 1.1rem; border-inline-start: 4px solid #ce1126; }
+    .feb-verse p { font-family: var(--font-read); font-weight: 700; font-size: 1.45rem; line-height: 1.9; color: var(--hink); }
+    .feb-verse cite { display: block; margin-top: .25rem; font-style: normal; font-size: .92rem; color: var(--hmut); }
+    .collage { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; padding: .6rem; }
+    .collage > span { transform: rotate(var(--r)); }
+    .slot { display: grid; place-items: center; aspect-ratio: 834/1146; border-radius: 3px; border: 3px solid #fff; background: linear-gradient(160deg, #f3ece0, #e9dfcf); box-shadow: 0 10px 18px -10px rgba(60,30,10,.45); position: relative; overflow: hidden; }
+    .slot::before { content: ""; position: absolute; top: 0; inset-inline: 0; height: 5px; background: linear-gradient(#ce1126 0 33%, #fff 33% 66%, #151515 66%); opacity: .7; }
+    .slot span { font-size: 2.2rem; color: rgba(36,30,25,.18); }
+    @media (max-width: 767px) { .feb-eleven { display: none; } .feb-ribbon { height: 90px; } }
+    :global(.dark) .feb-photo::after { background: linear-gradient(90deg, rgba(26,23,20,.6), rgba(26,23,20,.2) 45%, rgba(26,23,20,.9) 75%); }
+    :global(.dark) .slot { background: linear-gradient(160deg, #2a231c, #221c16); border-color: #3a3129; }
+  </style>
 </Base>
