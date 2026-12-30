@@ -100,6 +100,17 @@ export const heroes: Hero[] = [
     pdf: "/heroes/sahib-altalqa-alula/sahib-altalqa-alula.pdf",
     keywords: ["عدنان الحمادي", "صاحب الطلقة الأولى", "اللواء 35 مدرع", "تعز", "الحجرية", "يافق", "بني حماد", "أبطال الجمهورية", "قصص أطفال", "أدب الطفل اليمني", "الجمهورية اليمنية"],
   },
+  {
+    n: 17,
+    slug: "wahaj-aljumhuriya",
+    title: "وهجُ الجمهورية",
+    hero: "نايف الجماعي",
+    summary: "في مدرسة بالحزم تستعد مريم لمسابقة شعر، فتفتح لها معلمتها ديوانًا قديمًا وتحكي لها قصة شاعر من إب كتب للجمهورية بقلمه ودافع عنها بنفسه، ولماذا سمّاه الناس وهج الجمهورية.",
+    facts: [],
+    cover: "/heroes/wahaj-aljumhuriya/cover.jpg",
+    pdf: "/heroes/wahaj-aljumhuriya/wahaj-aljumhuriya.pdf",
+    keywords: ["نايف الجماعي", "وهج الجمهورية", "ديوان الشهيد", "إب", "دمت", "ساحة التغيير", "الحزم", "الجوف", "أبطال الجمهورية", "قصص أطفال", "أدب الطفل اليمني", "الجمهورية اليمنية"],
+  },
 ];
 
 // قصص جاهزة أُعيدت إلى «قريبًا»: تُنقل إلى heroes حين تُنشر من جديد
@@ -117,7 +128,6 @@ export const upcoming = [
   { n: 14, title: "أسدُ ردفان", hero: "ثابت جواس", cover: "/heroes/10/cover.jpg" },
   { n: 15, title: "العائدُ إلى الميدان", hero: "محمد عبدالسلام الصباحي", cover: "/heroes/11/cover.jpg" },
   { n: 16, title: "عدسةُ تعز", hero: "وائل العبسي", cover: "/heroes/12/cover.jpg" },
-  { n: 17, title: "وهجُ الجمهورية", hero: "نايف الجماعي", cover: "/heroes/13/cover.jpg" },
   { n: 18, title: "صقرُ يافع", hero: "أحمد سيف اليافعي", cover: "/heroes/15/cover.jpg" },
   { n: 19, title: "نحلةُ تعز", hero: "ريهام البدر", cover: "/heroes/16/cover.jpg" },
   { n: 20, title: "الإكليلةُ جهاد", hero: "جهاد الأصبحي", cover: "/heroes/18/cover-3.jpg" },
