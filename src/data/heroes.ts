@@ -113,6 +113,17 @@ export const heroes: Hero[] = [
   },
   {
     n: 10,
+    slug: "qayl-alyaman",
+    title: "قَيْلُ اليمن",
+    hero: "أحمد يحيى الأبارة",
+    summary: "في بيحان يبحث يزن عن قدوة يكتب عنها واجب مدرسته، فيحكي له جاره العم صالح قصة رجل من ريمة دعا أهل الجبال إلى زراعة الرمان والبن ليبقوا في قراهم، وبنى في صحراء العبر جيشًا للجمهورية، ورحل صائمًا لا يملك شيئًا، ولماذا سمّاه الناس قيل اليمن.",
+    facts: [],
+    cover: "/heroes/qayl-alyaman/cover.jpg",
+    pdf: "/heroes/qayl-alyaman/qayl-alyaman.pdf",
+    keywords: ["أحمد يحيى الأبارة", "قيل اليمن", "ريمة", "معسكر العبر", "مأرب", "بيحان", "شبوة", "الجيش الوطني", "أبطال الجمهورية", "قصص أطفال", "أدب الطفل اليمني", "الجمهورية اليمنية"],
+  },
+  {
+    n: 11,
     slug: "kasr-alhisar",
     title: "شهيدُ كسر الحصار",
     hero: "حمدي شكري",
@@ -142,7 +153,6 @@ export const ar = (n: number) => n.toLocaleString("ar-EG");
 
 // قصص أُعلن عنها ولم تصدر بعد: يظهر غلافها في الرف دون رابط
 export const upcoming = [
-  { n: 11, title: "قائدُ أول لواء", hero: "أحمد يحيى الأبارة", cover: "/heroes/14/cover.jpg" },
   { n: 12, title: "شهيدُ القرآن", hero: "صالح حنتوس", cover: "/heroes/5/cover.jpg" },
   { n: 13, title: "حارسُ الجبل", hero: "رائد الكحلاني", cover: "/heroes/6/cover.jpg" },
   { n: 14, title: "صوتُ إب", hero: "حمدي «المكحل»", cover: "/heroes/8/cover-2.jpg" },
