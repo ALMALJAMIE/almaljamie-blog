@@ -134,7 +134,7 @@ export const heroes: Hero[] = [
     keywords: ["حمدي شكري", "شهيد كسر الحصار", "تعز", "حصار تعز", "طور الباحة", "الصبيحة", "لحج", "المقاطرة", "أبطال الجمهورية", "قصص أطفال", "أدب الطفل اليمني", "الجمهورية اليمنية"],
   },
   {
-    n: 18,
+    n: 12,
     slug: "wahaj-aljumhuriya",
     title: "وهجُ الجمهورية",
     hero: "نايف الجماعي",
@@ -153,12 +153,12 @@ export const ar = (n: number) => n.toLocaleString("ar-EG");
 
 // قصص أُعلن عنها ولم تصدر بعد: يظهر غلافها في الرف دون رابط
 export const upcoming = [
-  { n: 12, title: "شهيدُ القرآن", hero: "صالح حنتوس", cover: "/heroes/5/cover.jpg" },
-  { n: 13, title: "حارسُ الجبل", hero: "رائد الكحلاني", cover: "/heroes/6/cover.jpg" },
-  { n: 14, title: "صوتُ إب", hero: "حمدي «المكحل»", cover: "/heroes/8/cover-2.jpg" },
-  { n: 15, title: "شهيدةُ النزاهة", hero: "افتهان المشهري", cover: "/heroes/9/cover.jpg" },
-  { n: 16, title: "العائدُ إلى الميدان", hero: "محمد عبدالسلام الصباحي", cover: "/heroes/11/cover.jpg" },
-  { n: 17, title: "عدسةُ تعز", hero: "وائل العبسي", cover: "/heroes/12/cover.jpg" },
+  { n: 13, title: "شهيدُ القرآن", hero: "صالح حنتوس", cover: "/heroes/5/cover.jpg" },
+  { n: 14, title: "حارسُ الجبل", hero: "رائد الكحلاني", cover: "/heroes/6/cover.jpg" },
+  { n: 15, title: "صوتُ إب", hero: "حمدي «المكحل»", cover: "/heroes/8/cover-2.jpg" },
+  { n: 16, title: "شهيدةُ النزاهة", hero: "افتهان المشهري", cover: "/heroes/9/cover.jpg" },
+  { n: 17, title: "العائدُ إلى الميدان", hero: "محمد عبدالسلام الصباحي", cover: "/heroes/11/cover.jpg" },
+  { n: 18, title: "عدسةُ تعز", hero: "وائل العبسي", cover: "/heroes/12/cover.jpg" },
   { n: 19, title: "صقرُ يافع", hero: "أحمد سيف اليافعي", cover: "/heroes/15/cover.jpg" },
   { n: 20, title: "نحلةُ تعز", hero: "ريهام البدر", cover: "/heroes/16/cover.jpg" },
   { n: 21, title: "الإكليلةُ جهاد", hero: "جهاد الأصبحي", cover: "/heroes/18/cover-3.jpg" },
